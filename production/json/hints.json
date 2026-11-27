@@ -1,0 +1,58 @@
+{
+  "JKad01A": {
+    "title": "（課題のタイトルをここに）",
+    "hints": [
+      "【Lv.1】まずはアスタリスク（*）を使って\"ECC\"を作ってみましょう!",
+      "【Lv.2】一つのSystem.out.printlnだけで文字を表現するのか複数使うのか考えてみてください!"
+    ],
+    "answer": [
+      "public class JKad01A",
+      "{",
+	      "public static void main(String[] args)",
+	      "{",
+		      "//E",
+		      "System.out.println(\"*******\");",
+		      "System.out.println(\"*\");",
+		      "System.out.println(\"*\");",
+		      "System.out.println(\"*******\");",
+		      "System.out.println(\"*\");",
+		      "System.out.println(\"*\");",
+		      "System.out.println(\"*******\");",
+		      "System.out.println();//改行",
+		
+		      "//C",
+		      "System.out.println(\"  ****\");",
+		      "System.out.println(\" *    *\");",
+		      "System.out.println(\"*      \");",
+		      "System.out.println(\"*      \");",
+		      "System.out.println(\"*      \");",
+		      "System.out.println(\" *    *\");",
+		      "System.out.println(\"  ****\");",
+		      "System.out.println();//改行",
+		
+		      "//C",
+		      "System.out.println(\"  ****\");",
+		      "System.out.println(\" *    *\");",
+		      "System.out.println(\"*      \");",
+		      "System.out.println(\"*      \");",
+		      "System.out.println(\"*      \");",
+		      "System.out.println(\" *    *\");",
+		      "System.out.println(\"  ****\");",
+		      "System.out.println();//改行",
+	      "}",
+      "}"
+    ]
+  },
+
+  "JKad01B": {
+    "title": "（課題のタイトルをここに）",
+    "hints": [
+      "【Lv.1】ヒント1をここに",
+      "【Lv.2】ヒント2をここに",
+      "【Lv.3】ヒント3をここに"
+    ],
+    "answer": [
+      "// 解答例をここに"
+    ]
+  }
+}

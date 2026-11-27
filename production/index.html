@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECCプログラミング授業ヒントサイト</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>ECCプログラミング授業Javaヒントサイト(課題C~Aに対応)</h1>
+    <p>Javaの課題名を入れると、ヒントを少しずつ見られます。</p>
+  </header>
+  <div id="log" aria-live="polite"></div>
+  <form id="form" autocomplete="off">
+    <input id="q" type="text" placeholder="課題名を入力（例：JKad01A）" aria-label="課題名">
+    <button class="send" type="submit">送信</button>
+  </form>
+</div>
+
+<!-- Supabase の JavaScript ライブラリ(CDNから読み込み) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- 接続先の設定 → 自分のプロジェクトの値に書き換える -->
+<script src="./js/config.js"></script>
+<script src="./js/script.js"></script>
+</body>
+</html>

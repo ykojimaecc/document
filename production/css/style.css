@@ -1,0 +1,201 @@
+/* ============================================================
+   シンプルなチャット画面(白背景・ゴシック体)
+   - 先輩(ボット)の言葉: 薄いグレーの吹き出し
+   - 自分の入力: 青の吹き出し
+   - ヒントのレベル: 吹き出しの上に小さなラベル(Lv.1 黄 → Lv.2 桃 → Lv.3 赤み)
+   ============================================================ */
+
+:root{
+  color-scheme:light;
+  --ink:#1f2328;
+  --sub:#6b7280;
+  --line:#e5e7eb;
+  --bot:#f3f4f6;
+  --accent:#2b61d1;
+  --accent-text:#ffffff;
+  --code-bg:#f6f8fa;
+  --focus:#d97706;
+  --chip-1-bg:#fff1b8; --chip-1-ink:#6b5200;
+  --chip-2-bg:#ffdcc4; --chip-2-ink:#7a3500;
+  --chip-3-bg:#ffd3dc; --chip-3-ink:#7f1d3a;
+  --chip-ans-bg:#dff3e4; --chip-ans-ink:#1b5e33;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+
+body{
+  font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;
+  color:var(--ink);
+  background:#ffffff;
+  display:flex;
+  justify-content:center;
+}
+
+.app{
+  width:100%;
+  max-width:720px;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  background:#ffffff;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+
+/* ---- 見出し ---- */
+header{
+  padding:18px 20px 14px;
+  border-bottom:1px solid var(--line);
+}
+header h1{
+  margin:0;
+  font-size:1.2rem;
+  font-weight:700;
+  line-height:1.4;
+}
+header p{
+  margin:4px 0 0;
+  font-size:.88rem;
+  line-height:1.7;
+  color:var(--sub);
+}
+
+/* ---- 会話エリア ---- */
+#log{
+  flex:1;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  padding:20px;
+}
+
+.msg{
+  max-width:88%;
+  padding:11px 15px;
+  border-radius:14px;
+  font-size:.96rem;
+  line-height:1.8;
+  white-space:pre-wrap;
+  word-break:break-word;
+}
+
+.bot{
+  align-self:flex-start;
+  background:var(--bot);
+}
+
+.user{
+  align-self:flex-end;
+  background:var(--accent);
+  color:var(--accent-text);
+}
+
+/* ---- ヒント: 吹き出しの上にレベルのラベル ---- */
+.hint .lv{
+  display:table;                  /* ラベルだけ独立した1行にする */
+  margin-bottom:6px;
+  padding:1px 9px;
+  border-radius:4px;
+  font-size:.8rem;
+  font-weight:700;
+  line-height:1.7;
+}
+.hint.lv1 .lv{ background:var(--chip-1-bg); color:var(--chip-1-ink); }
+.hint.lv2 .lv{ background:var(--chip-2-bg); color:var(--chip-2-ink); }
+.hint.lv3 .lv{ background:var(--chip-3-bg); color:var(--chip-3-ink); }
+.hint.ans .lv{ background:var(--chip-ans-bg); color:var(--chip-ans-ink); }
+
+.hint.ans{
+  max-width:100%;
+  width:100%;
+}
+
+pre{
+  margin:8px 0 0;
+  padding:12px 14px;
+  background:var(--code-bg);
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-radius:8px;
+  overflow-x:auto;
+  font:400 .85rem/1.65 "JetBrains Mono",ui-monospace,monospace;
+  white-space:pre;
+}
+
+/* ---- 次のヒントのボタン ---- */
+.actions{
+  align-self:flex-start;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  max-width:88%;
+}
+.actions .ask{
+  font-size:.9rem;
+  color:var(--sub);
+}
+
+button{ font:inherit; cursor:pointer; }
+
+.next{
+  align-self:flex-start;
+  padding:10px 18px;
+  font-weight:700;
+  color:var(--accent-text);
+  background:var(--accent);
+  border:0;
+  border-radius:8px;
+}
+.next:hover:not(:disabled){ filter:brightness(1.08); }
+.next:disabled{
+  color:var(--sub);
+  background:var(--bot);
+  cursor:not-allowed;
+}
+
+/* ---- 入力欄 ---- */
+form{
+  display:flex;
+  gap:8px;
+  padding:12px 16px;
+  border-top:1px solid var(--line);
+}
+#q{
+  flex:1;
+  min-width:0;
+  padding:11px 14px;
+  font:inherit;
+  font-size:1rem;
+  color:var(--ink);
+  background:#ffffff;
+  border:1px solid #cfd4dc;
+  border-radius:8px;
+}
+#q::placeholder{ color:#9aa1ad; }
+.send{
+  padding:0 20px;
+  font-weight:700;
+  color:var(--accent-text);
+  background:var(--accent);
+  border:0;
+  border-radius:8px;
+}
+.send:hover{ filter:brightness(1.08); }
+
+/* キーボードで操作したときのフォーカス */
+.next:focus-visible,
+.send:focus-visible,
+#q:focus-visible{
+  outline:3px solid var(--focus);
+  outline-offset:2px;
+}
+
+/* ---- スマホ ---- */
+@media (max-width:600px){
+  .app{ height:100dvh; }
+  header{ padding:14px 16px 12px; }
+  #log{ padding:16px; }
+  .msg{ max-width:92%; }
+}
